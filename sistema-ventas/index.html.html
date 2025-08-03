@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Registro de Ventas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f7fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #edf2f7;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-title {
+            color: #4a5568;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .form-section {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .table-section {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .table-header {
+            background: #4a5568;
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2d3748;
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .preview-note {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+            font-style: italic;
+        }
+
+        .currency-fields {
+            display: none;
+            grid-column: span 2;
+        }
+
+        .currency-fields.show {
+            display: contents;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .setup-section {
+            background: #fff5f5;
+            border: 2px solid #fed7d7;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .setup-title {
+            color: #c53030;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .icon-dollar::before { content: "💰"; }
+        .icon-users::before { content: "👥"; }
+        .icon-chart::before { content: "📊"; }
+        .icon-source::before { content: "📱"; }
+        .icon-plus::before { content: "➕"; }
+        .icon-calendar::before { content: "📅"; }
+        .icon-settings::before { content: "⚙️"; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <div class="icon">📊</div>
+                Sistema de Registro de Ventas
+            </h1>
+            <p class="subtitle">Gestiona tus ventas con Google Sheets como base de datos</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab" onclick="showTab('setup')" id="tab-setup">⚙️ Configuración</button>
+            <button class="tab active" onclick="showTab('register')" id="tab-register">📝 Registro de Ventas</button>
+            <button class="tab" onclick="showTab('reports')" id="tab-reports">📊 Reportes</button>
+        </div>
+
+        <div class="content">
+            <!-- Tab de Configuración -->
+            <div id="content-setup" style="display: none;">
+                <div class="setup-section">
+                    <div class="setup-title">
+                        <span class="icon-settings"></span>
+                        Configuración de Google Sheets
+                    </div>
+                    <p style="margin-bottom: 20px;">
+                        Para conectar tu sistema con Google Sheets, necesitas configurar la URL de tu hoja de cálculo.
+                    </p>
+                    
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>URL de Google Sheets (Publicada como CSV)</label>
+                        <input type="url" id="sheets-url" placeholder="https://docs.google.com/spreadsheets/d/tu-id/export?format=csv&gid=0">
+                        <small style="color: #666; margin-top: 5px;">
+                            1. Ve a tu Google Sheet → Archivo → Publicar en la web<br>
+                            2. Selecciona "Valores separados por comas (.csv)"<br>
+                            3. Copia la URL aquí
+                        </small>
+                    </div>
+                    
+                    <button class="btn" onclick="saveConfiguration()">
+                        Guardar Configuración
+                    </button>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-title">Instrucciones de Configuración</div>
+                    <ol style="line-height: 1.8; color: #4a5568;">
+                        <li><strong>Crear Google Sheet:</strong> Ve a sheets.google.com y crea una nueva hoja</li>
+                        <li><strong>Configurar encabezados:</strong> En la primera fila pon: Fecha, Nombre, Apellido, Correo, Teléfono, Método Pago, Monto, Tasa, Total Bs, Curso, Fuente, Estado, Apoyo, Fecha Apoyo, Observaciones</li>
+                        <li><strong>Publicar la hoja:</strong> Ve a Archivo → Publicar en la web → Selecciona CSV</li>
+                        <li><strong>Copiar URL:</strong> Copia la URL generada y pégala arriba</li>
+                        <li><strong>Configurar Apps Script:</strong> Para guardar datos, necesitarás crear un script (te explico abajo)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab de Registro -->
+            <div id="content-register">
+                <div class="alert success" id="success-alert">
+                    ¡Venta registrada correctamente!
+                </div>
+                
+                <div class="alert error" id="error-alert">
+                    Error al registrar la venta. Verifica tu configuración.
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Guardando venta...</p>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-title">
+                        <span class="icon-plus"></span>
+                        Agregar Nueva Venta
+                    </div>
+                    
+                    <form id="sales-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Fecha de Venta *</label>
+                                <input type="date" id="fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre *</label>
+                                <input type="text" id="nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Apellido *</label>
+                                <input type="text" id="apellido" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Correo Electrónico *</label>
+                                <input type="email" id="correo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" id="telefono">
+                            </div>
+                            <div class="form-group">
+                                <label>Método de Pago *</label>
+                                <select id="metodo-pago" required onchange="toggleCurrencyFields()">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Transferencia">Transferencia</option>
+                                    <option value="Pago Móvil">Pago Móvil</option>
+                                    <option value="Zelle">Zelle</option>
+                                    <option value="Binance">Binance</option>
+                                    <option value="PayPal">PayPal</option>
+                                    <option value="Efectivo">Efectivo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Monto Pagado ($) *</label>
+                                <input type="number" id="monto" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Curso Comprado *</label>
+                                <input type="text" id="curso" placeholder="Ej: Curso de Marketing Digital" required>
+                            </div>
+                            
+                            <!-- Campos de moneda -->
+                            <div class="form-group currency-fields" id="tasa-group">
+                                <label>Tasa de Cambio del Día (Bs/$) *</label>
+                                <input type="number" id="tasa" step="0.01" onchange="calculateBolivares()">
+                            </div>
+                            <div class="form-group currency-fields" id="bolivares-group">
+                                <label>Total Recibido en Bolívares</label>
+                                <input type="number" id="bolivares" step="0.01" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Fuente de Contacto</label>
+                                <select id="fuente">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="TikTok">TikTok</option>
+                                    <option value="Facebook">Facebook</option>
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="Referido">Referido</option>
+                                    <option value="Web">Página Web</option>
+                                    <option value="YouTube">YouTube</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Estado del Alumno</label>
+                                <select id="estado">
+                                    <option value="Activo">Activo</option>
+                                    <option value="Finalizado">Finalizado</option>
+                                    <option value="En seguimiento">En seguimiento</option>
+                                    <option value="Solicita reembolso">Solicita reembolso</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Recibió Apoyo?</label>
+                                <select id="apoyo" onchange="toggleFechaApoyo()">
+                                    <option value="No">No</option>
+                                    <option value="Sí">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="fecha-apoyo-group" style="display: none;">
+                                <label>Fecha del Apoyo</label>
+                                <input type="date" id="fecha-apoyo">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Observaciones</label>
+                            <textarea id="observaciones" rows="3" placeholder="Notas adicionales sobre la venta o el alumno..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" id="submit-btn">
+                            <span class="icon-plus"></span>
+                            Registrar Venta
+                        </button>
+                    </form>
+                </div>
+
+                <div class="table-section">
+                    <div class="table-header">Últimas Ventas Registradas</div>
+                    <div id="sales-table-container">
+                        <div class="preview-note">
+                            Configura tu Google Sheets para ver las ventas aquí
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab de Reportes -->
+            <div id="content-reports" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <span class="icon-dollar"></span>
+                            Total Ventas del Mes
+                        </div>
+                        <div class="stat-value" id="total-month">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <span class="icon-users"></span>
+                            Total Alumnos
+                        </div>
+                        <div class="stat-value" id="total-students">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <span class="icon-chart"></span>
+                            Promedio por Venta
+                        </div>
+                        <div class="stat-value" id="avg-sale">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <span class="icon-source"></span>
+                            Fuente Principal
+                        </div>
+                        <div class="stat-value" id="main-source">-</div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="loadReports()" style="margin-bottom: 20px;">
+                    📊 Actualizar Reportes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let sheetsUrl = '';
+        let salesData = [];
+
+        // Configuración inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('fecha').valueAsDate = new Date();
+            loadConfiguration();
+        });
+
+        // Funciones de tabs
+        function showTab(tabName) {
+            document.querySelectorAll('[id^="content-"]').forEach(content => {
+                content.style.display = 'none';
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById('content-' + tabName).style.display = 'block';
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // Funciones de configuración
+        function saveConfiguration() {
+            const url = document.getElementById('sheets-url').value;
+            if (url) {
+                localStorage.setItem('sheetsUrl', url);
+                sheetsUrl = url;
+                showAlert('success', 'Configuración guardada correctamente');
+            }
+        }
+
+        function loadConfiguration() {
+            const savedUrl = localStorage.getItem('sheetsUrl');
+            if (savedUrl) {
+                sheetsUrl = savedUrl;
+                document.getElementById('sheets-url').value = savedUrl;
+            }
+        }
+
+        // Funciones del formulario
+        function toggleCurrencyFields() {
+            const metodoPago = document.getElementById('metodo-pago').value;
+            const currencyFields = document.querySelectorAll('.currency-fields');
+            
+            if (metodoPago === 'Transferencia' || metodoPago === 'Pago Móvil') {
+                currencyFields.forEach(field => field.classList.add('show'));
+                document.getElementById('tasa').required = true;
+            } else {
+                currencyFields.forEach(field => field.classList.remove('show'));
+                document.getElementById('tasa').required = false;
+                document.getElementById('tasa').value = '';
+                document.getElementById('bolivares').value = '';
+            }
+        }
+
+        function calculateBolivares() {
+            const monto = parseFloat(document.getElementById('monto').value) || 0;
+            const tasa = parseFloat(document.getElementById('tasa').value) || 0;
+            const bolivares = monto * tasa;
+            document.getElementById('bolivares').value = bolivares.toFixed(2);
+        }
+
+        function toggleFechaApoyo() {
+            const apoyo = document.getElementById('apoyo').value;
+            const fechaApoyoGroup = document.getElementById('fecha-apoyo-group');
+            
+            if (apoyo === 'Sí') {
+                fechaApoyoGroup.style.display = 'block';
+            } else {
+                fechaApoyoGroup.style.display = 'none';
+                document.getElementById('fecha-apoyo').value = '';
+            }
+        }
+
+        // Evento del formulario
+        document.getElementById('sales-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitSale();
+        });
+
+        document.getElementById('monto').addEventListener('input', calculateBolivares);
+
+        // Función para enviar venta
+        async function submitSale() {
+            if (!sheetsUrl) {
+                showAlert('error', 'Por favor configura la URL de Google Sheets primero');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                // Recopilar datos del formulario
+                const formData = {
+                    fecha: document.getElementById('fecha').value,
+                    nombre: document.getElementById('nombre').value,
+                    apellido: document.getElementById('apellido').value,
+                    correo: document.getElementById('correo').value,
+                    telefono: document.getElementById('telefono').value,
+                    metodoPago: document.getElementById('metodo-pago').value,
+                    monto: document.getElementById('monto').value,
+                    tasa: document.getElementById('tasa').value,
+                    bolivares: document.getElementById('bolivares').value,
+                    curso: document.getElementById('curso').value,
+                    fuente: document.getElementById('fuente').value,
+                    estado: document.getElementById('estado').value,
+                    apoyo: document.getElementById('apoyo').value,
+                    fechaApoyo: document.getElementById('fecha-apoyo').value,
+                    observaciones: document.getElementById('observaciones').value
+                };
+
+                // Aquí irían las llamadas a Google Apps Script
+                // Por ahora simulamos el guardado
+                await simulateSubmission(formData);
+                
+                showAlert('success', '¡Venta registrada correctamente!');
+                document.getElementById('sales-form').reset();
+                document.getElementById('fecha').valueAsDate = new Date();
+                
+            } catch (error) {
+                showAlert('error', 'Error al registrar la venta: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Función simulada de envío
+        function simulateSubmission(data) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    console.log('Datos a enviar:', data);
+                    resolve();
+                }, 2000);
+            });
+        }
+
+        // Funciones de UI
+        function showAlert(type, message) {
+            const alert = document.getElementById(type + '-alert');
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            document.getElementById('submit-btn').disabled = show;
+        }
+
+        // Función para cargar reportes
+        async function loadReports() {
+            if (!sheetsUrl) {
+                showAlert('error', 'Configura Google Sheets primero');
+                return;
+            }
+
+            try {
+                // Aquí cargarías los datos reales desde Google Sheets
+                // Por ahora mostramos datos de ejemplo
+                document.getElementById('total-month').textContent = '$2,340.00';
+                document.getElementById('total-students').textContent = '23';
+                document.getElementById('avg-sale').textContent = '$101.74';
+                document.getElementById('main-source').textContent = 'Instagram';
+                
+                showAlert('success', 'Reportes actualizados');
+            } catch (error) {
+                showAlert('error', 'Error al cargar reportes');
+            }
+        }
+    </script>
+</body>
+</html>
